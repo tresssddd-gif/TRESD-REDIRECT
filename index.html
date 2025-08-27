@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>tres.d_ar | Abrir Instagram</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abre el perfil de Instagram tres.d_ar en la app; si no está instalada, abre la versión web.">
+  <script>
+  (function() {
+    var appLink = 'instagram://user?username=tres.d_ar';
+    var webLink = 'https://instagram.com/tres.d_ar';
+    var opened = false;
+
+    function tryOpen() {
+      // Intentar abrir la app
+      window.location.href = appLink;
+
+      // Fallback a la web si no se abrió la app
+      setTimeout(function() {
+        if (!opened) {
+          window.location.href = webLink;
+        }
+      }, 800); // podés ajustar este tiempo (ms)
+    }
+
+    // Si el navegador pierde visibilidad (se abrió la app), marcamos como abierto
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) opened = true;
+    });
+    window.addEventListener('pagehide', function() { opened = true; });
+
+    window.addEventListener('load', tryOpen);
+  })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b0b0b;
+      color: #fff;
+    }
+    .card {
+      width: min(92vw, 560px);
+      padding: 28px;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 8px; }
+    p { margin: 8px 0; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #111;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .muted { opacity: .8; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Abriendo Instagram…</h1>
+    <p>Si no se abre la app automáticamente en unos segundos, tocá el botón:</p>
+    <p><a class="btn" href="instagram://user?username=tres.d_ar">Abrir en la app</a></p>
+    <p class="muted">O <a href="https://instagram.com/tres.d_ar">ver en la web</a>.</p>
+  </main>
+</body>
+</html>
